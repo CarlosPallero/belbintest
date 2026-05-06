@@ -1,0 +1,2700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belbin Leadership Profile &middot; Executive Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS VARIABLES — all double-hyphen prefixed
+   ============================================================ */
+:root {
+  --ink:          #0c0d10;
+  --ink-soft:     #343640;
+  --ink-muted:    #72757f;
+  --paper:        #f8f6f2;
+  --paper-warm:   #f0ece4;
+  --paper-white:  #ffffff;
+  --gold:         #b8963e;
+  --gold-bright:  #d4ac52;
+  --gold-pale:    #fdf5e4;
+  --gold-line:    rgba(184,150,62,0.35);
+  --teal:         #1e5f5f;
+  --teal-soft:    #2a7a7a;
+  --teal-pale:    #e6f2f2;
+  --rose:         #9e2e2e;
+  --rose-pale:    #fdf0f0;
+  --border:       #ddd9d0;
+  --border-light: #ebe8e0;
+  --shadow-sm:    0 2px 8px rgba(12,13,16,0.06);
+  --shadow-md:    0 4px 20px rgba(12,13,16,0.10);
+  --shadow-lg:    0 12px 40px rgba(12,13,16,0.14);
+
+  --role-pl:   #5e35b1;
+  --role-ri:   #c0621a;
+  --role-co:   #1a4fa0;
+  --role-sh:   #b71c1c;
+  --role-me:   #1b6b3a;
+  --role-tw:   #0277a0;
+  --role-imp:  #7b4f1a;
+  --role-cf:   #a0186a;
+  --role-sp:   #283593;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Jost', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+
+  --transition: 0.22s ease;
+  --transition-slow: 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+button { font-family: var(--font-body); cursor: pointer; }
+ul { list-style: none; }
+
+/* ============================================================
+   SCREENS
+   ============================================================ */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ============================================================
+   WELCOME SCREEN
+   ============================================================ */
+#welcome {
+  background: var(--ink);
+  color: var(--paper);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+#welcome::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 80% 15%, rgba(184,150,62,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 70% at 10% 85%, rgba(30,95,95,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 100% 40% at 50% 110%, rgba(12,13,16,0.8) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+#welcome::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(184,150,62,0.4), transparent);
+}
+
+.welcome-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 72px 80px 80px;
+}
+
+.welcome-aside {
+  border-left: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 48px;
+  background: rgba(255,255,255,0.022);
+}
+
+.w-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.w-eyebrow-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.w-eyebrow-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.w-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 5.5vw, 4.8rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--paper);
+  margin-bottom: 28px;
+  letter-spacing: -0.01em;
+}
+
+.w-title em {
+  font-style: italic;
+  color: var(--gold-bright);
+}
+
+.w-desc {
+  font-size: 1rem;
+  font-weight: 300;
+  color: rgba(248,246,242,0.65);
+  max-width: 460px;
+  line-height: 1.75;
+  margin-bottom: 52px;
+}
+
+.w-meta {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 52px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.w-meta-item { text-align: left; }
+
+.w-meta-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 500;
+  color: var(--gold-bright);
+  line-height: 1;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.w-meta-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(248,246,242,0.4);
+}
+
+.btn-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 44px 18px 36px;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: all var(--transition);
+  align-self: flex-start;
+  margin-bottom: 32px;
+}
+
+.btn-start:hover {
+  background: var(--gold-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(184,150,62,0.32);
+}
+
+.btn-start-arrow {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition);
+}
+
+.btn-start:hover .btn-start-arrow { transform: translateX(3px); }
+
+.w-note {
+  padding: 16px 20px;
+  border-left: 2px solid rgba(184,150,62,0.5);
+  background: rgba(184,150,62,0.05);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  max-width: 440px;
+}
+
+.w-note p {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: rgba(248,246,242,0.5);
+  line-height: 1.65;
+}
+
+/* Resume banner */
+.resume-banner {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  background: rgba(184,150,62,0.1);
+  border: 1px solid rgba(184,150,62,0.3);
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  margin-bottom: 28px;
+  max-width: 440px;
+}
+
+.resume-banner.visible { display: flex; }
+
+.resume-banner p {
+  font-size: 0.82rem;
+  color: var(--gold-bright);
+  flex: 1;
+  line-height: 1.4;
+}
+
+.btn-resume {
+  padding: 7px 16px;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition);
+}
+
+.btn-resume:hover { background: var(--gold-bright); }
+
+/* Aside: role grid */
+.aside-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(248,246,242,0.35);
+  margin-bottom: 20px;
+}
+
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.role-tile {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-sm);
+  padding: 14px 10px;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.role-tile::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.role-tile:hover {
+  background: rgba(184,150,62,0.08);
+  border-color: rgba(184,150,62,0.35);
+  transform: translateY(-2px);
+}
+
+.role-tile:hover::before { opacity: 1; background: var(--gold); }
+
+.rt-icon { font-size: 1.35rem; margin-bottom: 7px; }
+
+.rt-name {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  color: rgba(248,246,242,0.5);
+  text-transform: uppercase;
+  line-height: 1.4;
+  display: block;
+}
+
+.rt-cluster {
+  font-size: 7.5px;
+  letter-spacing: 0.04em;
+  color: rgba(248,246,242,0.28);
+  text-transform: uppercase;
+  margin-top: 3px;
+  display: block;
+}
+
+
+/* Next button dimmed state when no answer selected */
+.btn-nav-next.unanswered {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.btn-nav-next.unanswered:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  transform: none;
+}
+
+/* ============================================================
+   ASSESSMENT SCREEN
+   ============================================================ */
+#assessment {
+  background: var(--paper);
+  min-height: 100vh;
+}
+
+.assess-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--ink);
+  padding: 0 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.assess-brand {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--gold-bright);
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.progress-wrap {
+  flex: 1;
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.progress-bar-bg {
+  height: 2px;
+  background: rgba(255,255,255,0.09);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progress-frac {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: rgba(255,255,255,0.38);
+  letter-spacing: 0.06em;
+}
+
+.progress-pct {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+
+.assess-spacer { width: 120px; flex-shrink: 0; }
+
+/* Question area */
+.assess-body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 72px 40px 100px;
+}
+
+.q-container {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.32s ease, transform 0.32s ease;
+}
+
+.q-container.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.q-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.q-num-badge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  background: var(--gold-pale);
+  border: 1px solid var(--gold-line);
+  padding: 4px 10px;
+  border-radius: 3px;
+}
+
+.q-meta-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border-light);
+}
+
+.q-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 52px;
+  max-width: 640px;
+  letter-spacing: -0.005em;
+}
+
+/* Likert */
+.likert-outer { margin-bottom: 52px; }
+
+.likert-headers {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 3px;
+  margin-bottom: 10px;
+}
+
+.likert-header-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.likert-row {
+  display: flex;
+  gap: 9px;
+}
+
+.likert-choice {
+  flex: 1;
+  cursor: pointer;
+}
+
+.likert-choice input[type="radio"] { display: none; }
+
+.lc-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 8px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--paper-white);
+  transition: all var(--transition);
+  min-height: 82px;
+  user-select: none;
+}
+
+.lc-num {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  line-height: 1;
+  transition: color var(--transition);
+}
+
+.lc-pip {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: all var(--transition);
+}
+
+.lc-btn:hover {
+  border-color: var(--gold-bright);
+  background: var(--gold-pale);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+
+.lc-btn:hover .lc-num { color: var(--gold); }
+.lc-btn:hover .lc-pip { background: var(--gold-bright); }
+
+.likert-choice input[type="radio"]:checked + .lc-btn {
+  border-color: var(--gold);
+  background: var(--gold-pale);
+  box-shadow: 0 4px 16px rgba(184,150,62,0.18);
+}
+
+.likert-choice input[type="radio"]:checked + .lc-btn .lc-num { color: var(--gold); }
+.likert-choice input[type="radio"]:checked + .lc-btn .lc-pip {
+  background: var(--gold);
+  width: 7px;
+  height: 7px;
+}
+
+/* Nav */
+.q-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 26px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--paper-white);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: all var(--transition);
+}
+
+.btn-nav:hover:not(:disabled) {
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-nav:disabled { opacity: 0.28; cursor: not-allowed; }
+
+.btn-nav-next {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.btn-nav-next:hover:not(:disabled) {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--paper);
+}
+
+.q-hint {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 0.78rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink-muted);
+  transition: color var(--transition);
+  min-height: 22px;
+}
+
+/* ============================================================
+   RESULTS SCREEN
+   ============================================================ */
+#results { background: var(--paper); }
+
+/* Hero */
+.results-hero {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 96px 64px 72px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.results-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% -10%, rgba(184,150,62,0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.rh-content { position: relative; z-index: 1; }
+
+.rh-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.32em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.rh-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--paper);
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+
+.rh-sub {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: rgba(248,246,242,0.55);
+  margin-bottom: 56px;
+}
+
+/* Top 3 badges */
+.top3-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.t3-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 30px;
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  min-width: 148px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUp 0.5s ease forwards;
+}
+
+.t3-badge:nth-child(1) { animation-delay: 0.1s; }
+.t3-badge:nth-child(2) { animation-delay: 0.22s; }
+.t3-badge:nth-child(3) { animation-delay: 0.34s; }
+
+@keyframes slideUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.t3-badge::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+}
+
+.t3-badge:nth-child(2)::after { background: rgba(255,255,255,0.35); }
+.t3-badge:nth-child(3)::after { background: rgba(184,150,62,0.55); }
+
+.t3-rank {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.t3-badge:nth-child(2) .t3-rank,
+.t3-badge:nth-child(3) .t3-rank { color: rgba(248,246,242,0.45); }
+
+.t3-icon { font-size: 2rem; }
+
+.t3-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--paper);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.t3-score {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: rgba(248,246,242,0.45);
+}
+
+/* Results body */
+.results-body {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 72px 48px 80px;
+}
+
+/* Section header */
+.sec-header {
+  margin-bottom: 28px;
+}
+
+.sec-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.sec-tag::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-light);
+}
+
+.sec-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+/* Section block spacing */
+.sec-block { margin-bottom: 80px; }
+
+/* ---- CLUSTER SUMMARY ---- */
+.cluster-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.cluster-card {
+  background: var(--paper-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  text-align: center;
+}
+
+.cluster-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.cluster-score {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.cluster-card.thinking .cluster-score { color: var(--role-pl); }
+.cluster-card.social .cluster-score   { color: var(--role-ri); }
+.cluster-card.action .cluster-score   { color: var(--role-sh); }
+
+.cluster-desc {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 300;
+}
+
+.exec-insight {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-md);
+  padding: 22px 28px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.exec-insight-icon {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(184,150,62,0.12);
+  border: 1px solid rgba(184,150,62,0.28);
+  padding: 4px 9px;
+  border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.exec-insight-text {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: rgba(248,246,242,0.8);
+  line-height: 1.65;
+}
+
+/* ---- CHART ---- */
+.chart-card {
+  background: var(--paper-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+}
+
+.chart-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.chart-row:last-child { margin-bottom: 0; }
+
+.chart-lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-soft);
+  width: 150px;
+  text-align: right;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.chart-track {
+  flex: 1;
+  height: 30px;
+  background: var(--paper-warm);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.chart-bar {
+  height: 100%;
+  border-radius: 4px;
+  width: 0%;
+  transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  position: relative;
+}
+
+.chart-bar.top3 {
+  box-shadow: 0 0 0 1.5px rgba(184,150,62,0.4) inset;
+}
+
+.chart-bar-pct {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: rgba(255,255,255,0.9);
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.3s 0.9s;
+}
+
+.chart-bar.animate .chart-bar-pct { opacity: 1; }
+
+.chart-rank-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.chart-rank-spacer { width: 22px; flex-shrink: 0; }
+
+/* ---- SYNTHESIS CARD ---- */
+.synthesis-block {
+  background: linear-gradient(140deg, #0c0d10 0%, #141a28 100%);
+  border-radius: var(--radius-xl);
+  padding: 48px 52px;
+  position: relative;
+  overflow: hidden;
+}
+
+.synthesis-block::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184,150,62,0.07) 0%, transparent 70%);
+}
+
+.synthesis-block::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(30,95,95,0.1) 0%, transparent 70%);
+}
+
+.syn-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.syn-title {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gold-bright);
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.syn-text {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: rgba(248,246,242,0.75);
+  line-height: 1.8;
+  max-width: 720px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- INTERPRETATION GRID ---- */
+.interp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.icard {
+  background: var(--paper-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 26px;
+}
+
+.icard--gold {
+  background: var(--gold-pale);
+  border-color: rgba(184,150,62,0.25);
+}
+
+.icard--rose {
+  background: var(--rose-pale);
+  border-color: rgba(158,46,46,0.15);
+}
+
+.icard--teal {
+  background: var(--teal-pale);
+  border-color: rgba(30,95,95,0.2);
+}
+
+.icard-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal-soft);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.icard--gold .icard-tag { color: #8b6914; }
+.icard--rose .icard-tag { color: var(--rose); }
+
+.icard p {
+  font-size: 0.87rem;
+  color: var(--ink-soft);
+  line-height: 1.72;
+  font-weight: 300;
+}
+
+.icard ul { padding-left: 0; }
+.icard li {
+  font-size: 0.87rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+  font-weight: 300;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.icard li:last-child { border-bottom: none; }
+
+.icard li::before {
+  content: '-';
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 0;
+}
+
+/* ---- PRESSURE PATTERN ---- */
+.pressure-card {
+  background: var(--ink);
+  border-radius: var(--radius-lg);
+  padding: 40px 44px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pressure-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rose), transparent);
+}
+
+.pressure-col h4 {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(248,246,242,0.4);
+  margin-bottom: 12px;
+}
+
+.pressure-col p {
+  font-size: 0.87rem;
+  color: rgba(248,246,242,0.72);
+  line-height: 1.72;
+  font-weight: 300;
+}
+
+.pressure-col.recovery h4 { color: rgba(184,150,62,0.8); }
+.pressure-col.recovery p { color: rgba(248,246,242,0.85); }
+
+/* ---- LEADERSHIP GRID ---- */
+.leadership-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.lcard {
+  background: var(--paper-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  border-top: 2px solid var(--teal-soft);
+}
+
+.lcard h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.lcard p {
+  font-size: 0.87rem;
+  color: var(--ink-soft);
+  line-height: 1.72;
+  font-weight: 300;
+}
+
+/* ---- BLIND SPOT ZONES ---- */
+.blindspot-block {
+  background: var(--paper-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.blindspot-header {
+  background: var(--rose-pale);
+  border-bottom: 1px solid rgba(158,46,46,0.15);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.blindspot-header-icon {
+  font-size: 1.3rem;
+}
+
+.blindspot-header-text {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--rose);
+}
+
+.blindspot-body {
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.bs-section h5 {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.bs-section p {
+  font-size: 0.87rem;
+  color: var(--ink-soft);
+  line-height: 1.72;
+  font-weight: 300;
+}
+
+/* ---- ROLES ACCORDION ---- */
+.roles-list { display: flex; flex-direction: column; gap: 6px; }
+
+.role-item {
+  background: var(--paper-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: box-shadow var(--transition);
+}
+
+.role-item:hover { box-shadow: var(--shadow-sm); }
+
+.role-item-hdr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 22px;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--transition);
+}
+
+.role-item-hdr:hover { background: var(--paper-warm); }
+
+.role-item.open > .role-item-hdr { background: var(--paper-warm); }
+
+.ri-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ri-name {
+  font-weight: 500;
+  font-size: 0.93rem;
+  color: var(--ink);
+  flex: 1;
+}
+
+.ri-cluster-tag {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  background: var(--paper-warm);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.ri-score-tag {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.ri-arrow {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  transition: transform 0.25s;
+}
+
+.role-item.open .ri-arrow { transform: rotate(180deg); }
+
+.role-item-body {
+  display: none;
+  padding: 0 22px 22px;
+  border-top: 1px solid var(--border-light);
+}
+
+.role-item.open .role-item-body { display: block; }
+
+.ri-essence {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin: 18px 0 14px;
+  padding-left: 12px;
+  border-left: 2px solid var(--gold-line);
+}
+
+.ri-desc {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 18px;
+}
+
+.ri-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.ri-cell h6 {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.ri-cell p {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.ri-meeting-quote {
+  background: var(--paper-warm);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  border-left: 2px solid var(--border);
+}
+
+/* ---- DEVELOPMENT ---- */
+.dev-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.dcard {
+  background: var(--paper-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 26px;
+}
+
+.dcard.full { grid-column: 1 / -1; }
+
+.dcard-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal-soft);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.dev-items { display: flex; flex-direction: column; gap: 0; }
+
+.dev-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+.dev-item:last-child { border-bottom: none; }
+
+.dev-item-arrow {
+  color: var(--gold);
+  font-size: 0.8rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+}
+
+/* ---- METHODOLOGY ---- */
+.method-block {
+  background: var(--teal-pale);
+  border: 1px solid rgba(30,95,95,0.2);
+  border-radius: var(--radius-md);
+  padding: 20px 26px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.method-icon {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--teal-soft);
+  background: rgba(30,95,95,0.12);
+  border: 1px solid rgba(30,95,95,0.2);
+  padding: 4px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.method-block p {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--teal);
+  line-height: 1.65;
+}
+
+/* ---- REFLECTION ---- */
+.reflection-card {
+  background: var(--ink);
+  border-radius: var(--radius-xl);
+  padding: 64px 60px 52px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.reflection-card::before {
+  content: '\201C';
+  position: absolute;
+  top: -30px; left: 24px;
+  font-family: var(--font-display);
+  font-size: 20rem;
+  color: rgba(184,150,62,0.05);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.ref-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-style: italic;
+  font-weight: 500;
+  color: rgba(248,246,242,0.82);
+  line-height: 1.7;
+  max-width: 660px;
+  margin: 0 auto 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.ref-attr {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 48px;
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.action-btns {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 28px;
+  border: 1.5px solid rgba(255,255,255,0.18);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: rgba(248,246,242,0.7);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-action:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.btn-action-primary {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+  font-weight: 600;
+}
+
+.btn-action-primary:hover {
+  background: var(--gold-bright);
+  border-color: var(--gold-bright);
+  color: var(--ink);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 960px) {
+  .welcome-layout { grid-template-columns: 1fr; }
+  .welcome-aside { display: none; }
+  .welcome-main { padding: 60px 40px; }
+  .interp-grid,
+  .leadership-grid,
+  .dev-grid,
+  .pressure-card,
+  .blindspot-body { grid-template-columns: 1fr; }
+  .cluster-row { grid-template-columns: 1fr; }
+  .ri-grid { grid-template-columns: 1fr 1fr; }
+  .results-body { padding: 52px 28px; }
+  .results-hero { padding: 64px 28px 52px; }
+}
+
+@media (max-width: 640px) {
+  .assess-header { padding: 0 20px; }
+  .assess-body { padding: 48px 20px 80px; }
+  .q-text { font-size: 1.35rem; }
+  .top3-row { flex-direction: column; align-items: center; }
+  .synthesis-block { padding: 32px 28px; }
+  .reflection-card { padding: 48px 28px 40px; }
+  .ri-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   PRINT STYLES
+   ============================================================ */
+@media print {
+  #welcome, #assessment,
+  .btn-start, .btn-action, .btn-resume,
+  .resume-banner, .roles-list { display: none !important; }
+
+  #results { display: block !important; }
+  body { background: white; color: black; font-size: 10pt; }
+
+  .results-hero {
+    background: #0c0d10 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 40px 30px;
+  }
+
+  .results-body { padding: 20px 0; max-width: 100%; }
+
+  .sec-block { page-break-inside: avoid; margin-bottom: 36px; }
+
+  .synthesis-block,
+  .pressure-card,
+  .reflection-card {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .chart-card, .icard, .lcard, .dcard {
+    border: 1px solid #ccc;
+    box-shadow: none;
+  }
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- ======================================================
+     WELCOME SCREEN
+     ====================================================== -->
+<div id="welcome" class="screen active">
+  <div class="welcome-layout">
+    <div class="welcome-main">
+      <div class="w-eyebrow">
+        <div class="w-eyebrow-line"></div>
+        <span class="w-eyebrow-text">Executive Assessment &middot; Belbin Method</span>
+      </div>
+      <h1 class="w-title">Discover Your<br><em>Belbin Leadership</em><br>Profile</h1>
+      <p class="w-desc">Understand how you naturally contribute to teams, how you lead under pressure, and what role you play in building high-performance cultures. Based on R. Meredith Belbin's research into team effectiveness.</p>
+
+      <div class="resume-banner" id="resumeBanner">
+        <p>You have a saved session. Would you like to continue where you left off?</p>
+        <button class="btn-resume" onclick="resumeAssessment()">Continue</button>
+      </div>
+
+      <div class="w-meta">
+        <div class="w-meta-item">
+          <span class="w-meta-num">36</span>
+          <span class="w-meta-label">Questions</span>
+        </div>
+        <div class="w-meta-item">
+          <span class="w-meta-num">~12</span>
+          <span class="w-meta-label">Minutes</span>
+        </div>
+        <div class="w-meta-item">
+          <span class="w-meta-num">9</span>
+          <span class="w-meta-label">Team Roles</span>
+        </div>
+      </div>
+
+      <button class="btn-start" onclick="startAssessment()">
+        Begin Assessment
+        <span class="btn-start-arrow">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+            <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </button>
+
+      <div class="w-note">
+        <p>There are no right or wrong answers. Respond based on how you <em>actually</em> behave in professional settings, not how you aspire to behave. Your instinctive first response is the most valuable.</p>
+      </div>
+    </div>
+
+    <div class="welcome-aside">
+      <div class="aside-label">The 9 Belbin Team Roles</div>
+      <div class="roles-grid" id="welcomeRolesGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     ASSESSMENT SCREEN
+     ====================================================== -->
+<div id="assessment" class="screen">
+  <div class="assess-header">
+    <div class="assess-brand">Belbin Profile</div>
+    <div class="progress-wrap">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-info">
+        <span class="progress-frac" id="progressFrac">0 of 36</span>
+        <span class="progress-pct" id="progressPct">0%</span>
+      </div>
+    </div>
+    <div class="assess-spacer"></div>
+  </div>
+
+  <div class="assess-body">
+    <div class="q-container" id="qContainer">
+      <div class="q-meta">
+        <span class="q-num-badge" id="qNumBadge">Question 01 of 36</span>
+        <div class="q-meta-line"></div>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="likert-outer">
+        <div class="likert-headers">
+          <span class="likert-header-label">Strongly Disagree</span>
+          <span class="likert-header-label">Strongly Agree</span>
+        </div>
+        <div class="likert-row" id="likertRow"></div>
+      </div>
+      <div class="q-nav">
+        <button class="btn-nav" id="btnPrev" onclick="prevQuestion()" disabled>
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <path d="M10 6.5H3M5.5 4L3 6.5l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Previous
+        </button>
+        <button class="btn-nav btn-nav-next" id="btnNext" onclick="nextQuestion()">
+          Next
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <path d="M3 6.5h7M7.5 4l2.5 2.5L7.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <p class="q-hint" id="qHint">Select the option that best reflects how you naturally behave at work.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     RESULTS SCREEN
+     ====================================================== -->
+<div id="results" class="screen">
+
+  <div class="results-hero">
+    <div class="rh-content">
+      <div class="rh-eyebrow">Belbin Profile &middot; Assessment Complete</div>
+      <h1 class="rh-title">Your Leadership<br>Signature</h1>
+      <p class="rh-sub">Based on your responses, here are your most prominent Belbin Team Roles</p>
+      <div class="top3-row" id="top3Row"></div>
+    </div>
+  </div>
+
+  <div class="results-body">
+
+    <!-- CLUSTER + CHART -->
+    <div class="sec-block">
+      <div class="sec-header">
+        <div class="sec-tag">Profile Overview</div>
+        <h2 class="sec-title">Your Role Distribution</h2>
+      </div>
+      <div class="exec-insight" id="execInsight">
+        <span class="exec-insight-icon">Insight</span>
+        <span class="exec-insight-text" id="execInsightText"></span>
+      </div>
+      <div class="cluster-row" id="clusterRow"></div>
+      <div class="chart-card" id="chartCard"></div>
+    </div>
+
+    <!-- SYNTHESIS -->
+    <div class="sec-block">
+      <div class="sec-header">
+        <div class="sec-tag">Profile Synthesis</div>
+        <h2 class="sec-title">What Your Combination Means</h2>
+      </div>
+      <div class="synthesis-block" id="synthesisBlock"></div>
+    </div>
+
+    <!-- DEEP INTERPRETATION -->
+    <div class="sec-block">
+      <div class="sec-header">
+        <div class="sec-tag">Deep Interpretation</div>
+        <h2 class="sec-title">Understanding Your Natural Tendencies</h2>
+      </div>
+      <div class="interp-grid" id="interpGrid"></div>
+    </div>
+
+    <!-- PRESSURE PATTERN -->
+    <div class="sec-block">
+      <div class="sec-header">
+        <div class="sec-tag">Pressure Pattern</div>
+        <h2 class="sec-title">How You Show Up Under Pressure</h2>
+      </div>
+      <div class="pressure-card" id="pressureCard"></div>
+    </div>
+
+    <!-- LEADERSHIP ANALYSIS -->
+    <div class="sec-block">
+      <div class="sec-header">
+        <div class="sec-tag">Leadership Analysis</div>
+        <h2 class="sec-title">How You Show Up as a Leader</h2>
+      </div>
+      <div class="leadership-grid" id="leadershipGrid"></div>
+    </div>
+
+    <!-- BLIND SPOT ZONES -->
+    <div class="sec-block">
+      <div class="sec-header">
+        <div class="sec-tag">Blind Spot Zones</div>
+        <h2 class="sec-title">Capacities Your Profile May Underuse</h2>
+      </div>
+      <div class="blindspot-block" id="blindspotBlock"></div>
+    </div>
+
+    <!-- ALL 9 ROLES -->
+    <div class="sec-block">
+      <div class="sec-header">
+        <div class="sec-tag">Role Reference</div>
+        <h2 class="sec-title">The Complete Belbin Role Guide</h2>
+      </div>
+      <div class="roles-list" id="rolesList"></div>
+    </div>
+
+    <!-- DEVELOPMENT -->
+    <div class="sec-block">
+      <div class="sec-header">
+        <div class="sec-tag">Development Plan</div>
+        <h2 class="sec-title">Recommendations for Growth</h2>
+      </div>
+      <div class="dev-grid" id="devGrid"></div>
+    </div>
+
+    <!-- METHODOLOGY NOTE -->
+    <div class="method-block" style="margin-bottom:80px;">
+      <span class="method-icon">Methodology</span>
+      <p><strong>Important note:</strong> This assessment is a self-perception instrument designed for executive learning and reflection. Results are orientative and reflect your current self-image. They may vary across contexts or over time. A formally certified Belbin assessment also incorporates observer inputs and psychometric validation. This tool is intended for leadership development programs, not for selection or clinical purposes.</p>
+    </div>
+
+    <!-- FINAL REFLECTION -->
+    <div class="sec-block">
+      <div class="sec-header">
+        <div class="sec-tag">Reflection</div>
+        <h2 class="sec-title">A Closing Thought</h2>
+      </div>
+      <div class="reflection-card">
+        <p class="ref-text">"No single team role is superior to another. The power of Belbin's framework lies not in labeling individuals, but in illuminating how diverse contributions, understood and valued, become the architecture of extraordinary teams."</p>
+        <span class="ref-attr">Inspired by R. Meredith Belbin's research into team effectiveness</span>
+        <div class="action-btns">
+          <button class="btn-action" onclick="restartAssessment()">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+              <path d="M2 6.5a4.5 4.5 0 1 1 1.3 3.15M2 10V6.5h3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Retake Assessment
+          </button>
+          <button class="btn-action btn-action-primary" onclick="window.print()">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+              <path d="M4 4.5V2h5v2.5M4 9.5H2V6h9v3.5h-2M4 7.5h5v3.5H4V7.5z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Save / Print Results
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================================================
+     JAVASCRIPT
+     ====================================================== -->
+<script>
+/* ============================================================
+   DATA MODEL
+   ============================================================ */
+
+const ROLES = [
+  { key: 'PL',  name: 'Plant',                color: '#5e35b1', icon: '\u{1F331}', cluster: 'thinking' },
+  { key: 'RI',  name: 'Resource Investigator', color: '#c0621a', icon: '\u{1F50D}', cluster: 'social'   },
+  { key: 'CO',  name: 'Coordinator',           color: '#1a4fa0', icon: '\u{1F3AF}', cluster: 'social'   },
+  { key: 'SH',  name: 'Shaper',                color: '#b71c1c', icon: '\u26A1',    cluster: 'action'   },
+  { key: 'ME',  name: 'Monitor Evaluator',     color: '#1b6b3a', icon: '\u{1F52C}', cluster: 'thinking' },
+  { key: 'TW',  name: 'Teamworker',            color: '#0277a0', icon: '\u{1F91D}', cluster: 'social'   },
+  { key: 'IMP', name: 'Implementer',           color: '#7b4f1a', icon: '\u2699\uFE0F', cluster: 'action' },
+  { key: 'CF',  name: 'Completer Finisher',    color: '#a0186a', icon: '\u2705',    cluster: 'action'   },
+  { key: 'SP',  name: 'Specialist',            color: '#283593', icon: '\u{1F4DA}', cluster: 'thinking' }
+];
+
+const ROLE_INFO = {
+  PL: {
+    essence: 'The ideas engine. Thinks what others have not yet thought.',
+    description: 'Creative, imaginative, and free-thinking. The Plant generates original ideas and approaches complex problems from unexpected angles. Often works best when given space to think independently.',
+    contribution: 'Injects creative breakthroughs when teams are stuck or overly conventional. Reframes problems and surfaces possibilities others miss.',
+    strengths: 'Original thinking, conceptual depth, lateral reasoning, intellectual courage',
+    weakness: 'May neglect practical constraints; can be poor at communicating ideas to others; tendency toward tunnel vision on a concept.',
+    hpc: 'Prevents groupthink and keeps innovation alive. Ensures teams never accept the first adequate solution.',
+    meeting: '"What if we approached this from a completely different direction altogether?"',
+    needs: 'Structure and implementation support from Implementers; communication support from Coordinators.',
+    pressure: 'Under stress, the Plant tends to withdraw into ideas, becoming less communicative and more frustrated when their thinking is misunderstood or ignored.',
+    recovery: 'Reconnect with team realities. Choose one concrete next step that moves the idea forward, however small.'
+  },
+  RI: {
+    essence: 'The external antenna. Energizes teams through contacts and curiosity.',
+    description: 'Outgoing, enthusiastic, and communicative. Resource Investigators thrive on exploring opportunities, building relationships, and importing ideas and energy from outside the team.',
+    contribution: 'Bridges the team to the broader world. Brings fresh perspectives, opportunities, and coalition-building capabilities.',
+    strengths: 'Networking, negotiation, external awareness, enthusiasm, persuasion',
+    weakness: 'Enthusiasm can fade once initial excitement passes; may overcommit or underdeliver; can be over-optimistic.',
+    hpc: 'Prevents insularity. Keeps teams connected to market movements, stakeholders, and emerging opportunities.',
+    meeting: '"I spoke to someone in Berlin last week with an interesting take on exactly this challenge..."',
+    needs: 'Implementers and Completer Finishers to translate energy into disciplined delivery.',
+    pressure: 'Under stress, the Resource Investigator may scatter attention across too many fronts, become unrealistically optimistic, or abandon difficult commitments for new opportunities.',
+    recovery: 'Narrow focus to two or three priorities. Reconnect with concrete deliverables and accountability.'
+  },
+  CO: {
+    essence: 'The orchestrator. Brings out the best in everyone around the table.',
+    description: 'Mature, confident, and clarifying. The Coordinator identifies talent, establishes shared goals, and delegates with skill. Their leadership is consensual but purposeful.',
+    contribution: 'Ensures diverse contributions are channeled toward a common objective. Makes teams greater than the sum of their parts.',
+    strengths: 'Delegation, inclusion, goal clarity, active listening, empowering others',
+    weakness: 'May be seen as manipulative or indecisive; tendency to over-delegate without sufficient personal contribution.',
+    hpc: 'Creates psychological safety and collective ownership, both essential conditions for sustained high performance.',
+    meeting: '"Before we decide, I want to make sure we have heard from everyone. What is your perspective on this?"',
+    needs: 'Shapers to add urgency and drive; Implementers for reliable execution.',
+    pressure: 'Under stress, Coordinators may over-process, become excessively consensus-seeking when rapid decisions are required, or lose authority by appearing to avoid taking a stand.',
+    recovery: 'Practice taking a clear position first, then inviting input. Distinguish facilitation from leadership decision-making.'
+  },
+  SH: {
+    essence: 'The driver. Creates urgency and refuses to accept defeat.',
+    description: 'Challenging, dynamic, and driven. Shapers thrive under pressure and have an intense need to overcome obstacles and push for results. They are the engine of team momentum.',
+    contribution: 'Cuts through complacency and inertia. Keeps teams performing and accountable, especially under pressure.',
+    strengths: 'Drive, resilience, decisiveness, performance focus, challenging the status quo',
+    weakness: 'Can be provocative, confrontational, or abrasive; may damage relationships in pursuit of results.',
+    hpc: 'Creates the urgency and accountability cultures that prevent high-potential teams from under-delivering.',
+    meeting: '"We are spending too long on analysis. What is the decision, and who owns it by when?"',
+    needs: 'Teamworkers to smooth over friction; Coordinators to maintain inclusion and buy-in.',
+    pressure: 'Under stress, the Shaper intensifies. Drive can become pressure, urgency becomes aggression, and persistence becomes inflexibility. Others may disengage or resist.',
+    recovery: 'Pause and check the impact of your intensity on others. Ask a trusted colleague how you are coming across before escalating further.'
+  },
+  ME: {
+    essence: 'The critical filter. Sees through optimism to what is actually true.',
+    description: 'Sober, strategic, and discerning. Monitor Evaluators evaluate ideas and options with objectivity and rigor, making them invaluable when high-stakes decisions need to be right.',
+    contribution: 'Prevents costly mistakes by providing impartial analysis. The team\'s strategic quality control.',
+    strengths: 'Critical thinking, objectivity, strategic foresight, risk assessment, analytical rigor',
+    weakness: 'Can be perceived as overly critical, slow, uninspiring, or emotionally detached.',
+    hpc: 'Ensures decisions are evidence-based rather than driven by enthusiasm, seniority, or momentum.',
+    meeting: '"Before we commit to this, let us consider what could go wrong and whether our assumptions hold."',
+    needs: 'Shapers and Resource Investigators to drive energy and momentum; Plants for creative input.',
+    pressure: 'Under stress, Monitor Evaluators may fall into analysis paralysis, become excessively critical, or appear to obstruct progress without offering solutions.',
+    recovery: 'Commit to a minimum viable analysis standard. Time-box your evaluation and make a recommendation even under uncertainty.'
+  },
+  TW: {
+    essence: 'The social glue. Holds teams together with empathy and diplomacy.',
+    description: 'Cooperative, perceptive, and diplomatic. Teamworkers are attuned to the emotional climate of a team and act to maintain cohesion, resolve friction, and ensure all voices are heard.',
+    contribution: 'Maintains team harmony and psychological safety. Mediates conflict and ensures collaboration remains productive.',
+    strengths: 'Empathy, conflict resolution, adaptability, active listening, loyalty, interpersonal sensitivity',
+    weakness: 'Can be indecisive under pressure; may avoid necessary confrontation; sometimes perceived as lacking conviction.',
+    hpc: 'Builds the trust and relational foundation without which high performance cannot be sustained.',
+    meeting: '"I want to check in before we move forward. I am sensing some tension about this decision."',
+    needs: 'Shapers to add needed directness; Coordinators and Monitor Evaluators to provide structure.',
+    pressure: 'Under stress, Teamworkers may become overly accommodating, suppress their own views to preserve harmony, or fail to raise critical concerns for fear of creating conflict.',
+    recovery: 'Practice stating your actual position clearly before seeking consensus. Distinguish caring for others from avoiding necessary discomfort.'
+  },
+  IMP: {
+    essence: 'The disciplined executor. Turns strategy into structured reality.',
+    description: 'Practical, reliable, and disciplined. Implementers translate plans and decisions into actionable steps and execute them with consistency, efficiency, and follow-through.',
+    contribution: 'Ensures strategies do not remain on whiteboards. Provides the organizational backbone of team delivery.',
+    strengths: 'Organization, reliability, efficiency, systematic execution, practical judgment',
+    weakness: 'Can be inflexible when circumstances change; slow to embrace new approaches; may resist ambiguity.',
+    hpc: 'Delivers the consistent, structured execution that converts team potential into measurable results.',
+    meeting: '"I can map out the execution plan. What are the constraints in terms of timeline and resources?"',
+    needs: 'Plants and Resource Investigators for innovation input; Shapers to push pace when needed.',
+    pressure: 'Under stress, Implementers may become rigid, defaulting to established processes even when the situation calls for adaptation. They may resist change that feels disruptive to delivery.',
+    recovery: 'Distinguish between process protection and outcome protection. Ask: what matters most here, the plan or the result?'
+  },
+  CF: {
+    essence: 'The quality guardian. Ensures nothing falls through the cracks.',
+    description: 'Painstaking, conscientious, and detail-focused. Completer Finishers maintain high standards, catch errors, and ensure work is complete before it is considered done.',
+    contribution: 'Guarantees quality and completeness. Closes loops others leave open and protects the team\'s reputation for delivery.',
+    strengths: 'Attention to detail, thoroughness, quality control, self-discipline, follow-through',
+    weakness: 'Tendency toward perfectionism; reluctance to delegate; may create anxiety or slow pace unnecessarily.',
+    hpc: 'Acts as the final quality gate. Ensures high-performance teams deliver with precision, not just speed.',
+    meeting: '"Before we sign this off, I want to walk through the checklist one more time. There are three outstanding items."',
+    needs: 'Resource Investigators and Shapers to maintain pace; Coordinators to help prioritize what truly requires this level of scrutiny.',
+    pressure: 'Under stress, Completer Finishers escalate their perfectionism, creating bottlenecks, anxiety in the team, and difficulty in delegating even non-critical tasks.',
+    recovery: 'Apply a tiered quality standard. Not every output requires the same level of scrutiny. Decide what is critical to get right, and release the rest.'
+  },
+  SP: {
+    essence: 'The depth expert. Provides the knowledge no one else can replace.',
+    description: 'Single-minded, self-starting, and dedicated. Specialists provide irreplaceable expertise in their field and derive deep professional satisfaction from mastery rather than breadth.',
+    contribution: 'Brings the specialized knowledge critical to technical decisions. Provides credibility and depth in their domain.',
+    strengths: 'Technical mastery, professional dedication, depth of knowledge, independent contribution',
+    weakness: 'Contributes in a narrow field; may prioritize their domain over the team\'s broader needs; can miss the bigger picture.',
+    hpc: 'Differentiates elite teams from competent ones by ensuring access to deep, trusted expertise at critical moments.',
+    meeting: '"I need to flag a technical issue that could significantly impact this timeline. Let me explain."',
+    needs: 'Coordinators to keep them connected to team objectives; Resource Investigators to help translate expertise into opportunity.',
+    pressure: 'Under stress, Specialists may retreat deeper into their domain, disengage from the broader team discussion, or become overly protective of their area.',
+    recovery: 'Zoom out deliberately. Ask: what does the team most need from me right now, beyond my technical view?'
+  }
+};
+
+const QUESTIONS = [
+  // PL items (4)
+  { role: 'PL', text: 'When a team reaches an impasse, I tend to generate unexpected approaches that others have not considered.' },
+  { role: 'PL', text: 'I am drawn to exploring ideas for their own sake, even when there is no immediate practical need.' },
+  { role: 'PL', text: 'I frequently challenge the assumptions underlying a problem before attempting to solve it.' },
+  { role: 'PL', text: 'My colleagues would describe my thinking as unconventional or ahead of its time.' },
+  // RI items (4)
+  { role: 'RI', text: 'I naturally keep one eye on what is happening outside my team or organization and bring that intelligence in.' },
+  { role: 'RI', text: 'I tend to become enthusiastic about new opportunities quickly, even before the details are fully worked out.' },
+  { role: 'RI', text: 'I invest time in building external relationships that may benefit the team in the future.' },
+  { role: 'RI', text: 'I am energized by situations that require negotiation, persuasion, or coalition-building.' },
+  // CO items (4)
+  { role: 'CO', text: 'I am more focused on ensuring everyone contributes their best than on making my own contribution visible.' },
+  { role: 'CO', text: 'In group discussions, I find myself naturally guiding others toward a shared decision rather than advocating for my own view.' },
+  { role: 'CO', text: 'I spend considerable effort ensuring the team has a clear, shared understanding of what we are trying to achieve.' },
+  { role: 'CO', text: 'I am good at identifying the right person for a task and trusting them to execute it.' },
+  // SH items (4)
+  { role: 'SH', text: 'I would rather push through friction in a group than allow the team to drift toward comfortable inaction.' },
+  { role: 'SH', text: 'When a deadline is at risk, I take charge and increase pressure on the team to deliver.' },
+  { role: 'SH', text: 'I find it natural to challenge others directly, even if it creates temporary discomfort.' },
+  { role: 'SH', text: 'I have a high tolerance for conflict if it means the team achieves a significantly better result.' },
+  // ME items (4) - item 20 is reverse-coded (high ME = lower score on "move fast without analysis")
+  { role: 'ME', text: 'I insist on thoroughly evaluating the risks and assumptions in a plan before committing to it.' },
+  { role: 'ME', text: 'I am frequently the one who identifies the flaw in an argument others have already accepted.' },
+  { role: 'ME', text: 'I prefer to take decisions slowly and correctly over taking them quickly and approximately.' },
+  { role: 'ME', text: 'I find it difficult to endorse a decision I believe is based on insufficient evidence, even under organizational pressure.' },
+  // TW items (4)
+  { role: 'TW', text: 'I monitor the team\'s emotional climate and take action when tensions begin to surface.' },
+  { role: 'TW', text: 'I would rather absorb a difficult situation myself than allow it to damage team relationships.' },
+  { role: 'TW', text: 'I adapt my style fluidly depending on what different people or situations require of me.' },
+  { role: 'TW', text: 'I place a high personal value on loyalty and the maintenance of trust within my team.' },
+  // IMP items (4)
+  { role: 'IMP', text: 'I derive real satisfaction from taking a complex plan and turning it into a clear, executable structure.' },
+  { role: 'IMP', text: 'I tend to prefer well-tested, proven methods over experimental or speculative approaches.' },
+  { role: 'IMP', text: 'My colleagues know they can rely on me to do what I said I would do, by the time I said I would do it.' },
+  { role: 'IMP', text: 'I naturally create order and process in situations that others experience as chaotic or unclear.' },
+  // CF items (4)
+  { role: 'CF', text: 'I notice errors and inconsistencies that others have overlooked, and I feel compelled to correct them.' },
+  { role: 'CF', text: 'I am reluctant to declare a piece of work finished until I have verified it meets the required standard.' },
+  { role: 'CF', text: 'I feel personally uncomfortable when commitments are left open or quality standards are compromised.' },
+  { role: 'CF', text: 'I frequently re-examine my own work to eliminate any risk of error or omission.' },
+  // SP items (4)
+  { role: 'SP', text: 'I am more motivated by developing deep mastery in my field than by acquiring broad general knowledge.' },
+  { role: 'SP', text: 'My most distinctive contribution to a team comes from the depth of my technical or professional expertise.' },
+  { role: 'SP', text: 'I hold myself to very high professional standards within my area of expertise.' },
+  { role: 'SP', text: 'I am most confident and effective when working within my domain of specialization.' }
+];
+
+/* Pressure patterns indexed by role key */
+const PRESSURE_DATA = {
+  PL:  { over: 'Withdraws into abstract thinking and becomes less communicative. May appear disengaged or dismissive of practical concerns.', impact: 'The team loses access to their creative thinking precisely when it is most needed, and interprets the withdrawal as indifference.', recovery: 'Choose one concrete action that advances the idea. Reconnect with the team by translating one abstract concept into specific language.', regulate: 'Set a self-imposed rule: for every idea you generate under pressure, identify one immediate step you can take to move it forward.' },
+  RI:  { over: 'Scatters energy across too many opportunities simultaneously. Can become over-optimistic, over-promising, or evasive about unresolved commitments.', impact: 'Teams lose confidence in their reliability and begin to discount their enthusiasm as unfounded.', recovery: 'Name your top two current commitments explicitly and recommit to them. Decline or defer new opportunities until these are closed.', regulate: 'Under pressure, resist the impulse to seek novelty. Ask: what needs to be completed, not started, right now?' },
+  CO:  { over: 'Becomes excessively consensus-seeking. May appear to be avoiding decisions or abdicating leadership when the team needs direction.', impact: 'Teams feel rudderless and frustrated when the Coordinator refuses to take a clear position.', recovery: 'Offer a clear recommendation first. Invite reactions second. Distinguish facilitation from leadership.', regulate: 'Practice stating your own position before asking others for theirs. Speed and clarity of decision-making under pressure is a leadership gift, not a compromise of inclusion.' },
+  SH:  { over: 'Intensity escalates. Drive becomes pressure, directness becomes aggression, and persistence becomes inflexibility. Can bulldoze through valid concerns.', impact: 'Team members disengage, withhold information, or comply silently without genuine buy-in.', recovery: 'Stop and ask one person: "How are you experiencing this situation?" Listen without redirecting. Slow down before escalating.', regulate: 'Use urgency as a tool, not a default state. Ask: is this pressure creating performance, or suppressing it?' },
+  ME:  { over: 'Deepens analysis beyond the point of diminishing return. Can become an obstacle to action and appear overly critical of others\' thinking.', impact: 'Teams feel blocked, undermined, or unable to trust their own judgment.', recovery: 'Commit to a maximum evaluation window and offer a recommendation, even under uncertainty. Separate "I need more data" from "this is not good enough".', regulate: 'Distinguish between risks worth analysing and risks worth acknowledging and managing in execution. Not every decision can wait for certainty.' },
+  TW:  { over: 'Accommodates excessively to preserve harmony. Suppresses their own views and may fail to surface critical concerns the team needs to hear.', impact: 'Important issues go unaddressed. Others may perceive the Teamworker as lacking conviction or always agreeing with whoever spoke last.', recovery: 'State your actual view, even when it differs from the group. Frame it as care for the team\'s long-term success.', regulate: 'Practice the sentence: "I want to raise something that may be uncomfortable, because I think it matters for us." Use it at least once in high-stakes meetings.' },
+  IMP: { over: 'Becomes rigid and defensive of established processes. Resists necessary adaptation even when circumstances clearly require it.', impact: 'Teams feel constrained and unable to respond to changing conditions. Innovation and agility suffer.', recovery: 'Ask: what is the outcome we are actually trying to protect? Then evaluate whether the current process still serves it.', regulate: 'Separate process fidelity from outcome fidelity. When under pressure, the question is not "are we following the plan?" but "are we still on track to the right result?"' },
+  CF:  { over: 'Perfectionism escalates. Creates bottlenecks by delaying sign-off, taking back delegated tasks, and applying maximum scrutiny to minimum-risk work.', impact: 'Delivery slows, team members feel micromanaged or distrusted, and anxiety becomes contagious.', recovery: 'Apply a tiered quality standard. Ask: what is the real cost of an error here? Reserve maximum scrutiny for high-stakes deliverables.', regulate: 'Identify in advance which items on any given project are critical-to-quality, and give yourself explicit permission to apply lighter review to everything else.' },
+  SP:  { over: 'Retreats into domain expertise and disengages from the broader team conversation. May become protective or territorial.', impact: 'Teams lose access to expertise at critical moments, and the Specialist becomes peripheral rather than influential.', recovery: 'Zoom out deliberately. Ask: what does this team need from me right now, beyond my technical perspective?', regulate: 'Build a habit of one integrative contribution per key meeting: connect your expertise explicitly to the team\'s broader objective, not just to your own domain.' }
+};
+
+/* Leadership texts indexed by role key */
+const LEADERSHIP = {
+  PL:  { style: 'You lead through vision and intellectual authority. People follow because you see possibilities they cannot. Your challenge is to sustain engagement during the long spaces between breakthroughs.', culture: 'You create a culture of intellectual curiosity and creative exploration. Teams under your influence become bolder thinkers, but may need additional structure to translate ideas into results.', reliance: 'People rely on you for reframing when teams are stuck and for ideas that open new directions.', overuse: 'Creative authority becomes a liability when it paralyzes practical decision-making or creates a culture where no idea is ever good enough to execute.' },
+  RI:  { style: 'You lead through energy, network, and external connection. Your enthusiasm is contagious and your ability to mobilize support is distinctive. Your challenge is follow-through and sustained focus.', culture: 'You create an outward-facing culture with high energy and strong external visibility. Teams need additional execution rigour to match ambition with delivery.', reliance: 'People rely on you for opportunity identification, stakeholder engagement, and restoring team morale.', overuse: 'Infectious optimism becomes a liability when it creates unrealistic expectations or distracts from commitments already made.' },
+  CO:  { style: 'You lead through inclusion and empowerment. Your authority is quiet but effective. People experience your leadership as respectful and fair. Your challenge is decisiveness and pace under pressure.', culture: 'You create a culture of shared ownership and psychological safety. Teams feel heard and valued. The risk is insufficient urgency or accountability.', reliance: 'People rely on you for clarity of direction, fair process, and ensuring every voice is considered.', overuse: 'Inclusive leadership becomes a liability when it prevents timely decisions or when the team interprets it as an absence of conviction.' },
+  SH:  { style: 'You lead through performance and challenge. Your presence raises standards and creates momentum. People know where they stand with you. Your challenge is managing the emotional impact of your drive.', culture: 'You create a high-performance, accountable culture. Teams deliver under your influence. The risk is creating pressure without psychological safety, leading to compliance without engagement.', reliance: 'People rely on you to maintain standards, call out underperformance, and drive through obstacles.', overuse: 'Drive becomes a liability when it creates a climate of fear, suppresses dissent, or burns out the team over time.' },
+  ME:  { style: 'You lead through judgment and strategic rigor. People trust your analysis and defer to your evaluation. Your challenge is to be seen as an enabler rather than a brake on progress.', culture: 'You create a culture of evidence-based decision-making and intellectual rigor. Teams make fewer costly mistakes under your influence. The risk is excessive caution or low morale.', reliance: 'People rely on you to identify risks, evaluate options objectively, and ensure quality of thinking.', overuse: 'Analytical authority becomes a liability when it creates decision paralysis or when rigor is applied uniformly regardless of the stakes.' },
+  TW:  { style: 'You lead through relationships and emotional intelligence. You create the conditions for others to bring their best. Your challenge is the willingness to be directive and confrontational when needed.', culture: 'You create a culture of trust, care, and collaboration. Teams feel psychologically safe. The risk is insufficient challenge and performance accountability.', reliance: 'People rely on you to hold the team together during conflict, maintain morale, and ensure inclusivity.', overuse: 'Relational leadership becomes a liability when harmony is maintained at the expense of honest feedback or difficult decisions.' },
+  IMP: { style: 'You lead through structure, reliability, and disciplined execution. People know you will deliver what you commit to. Your challenge is flexibility and responsiveness to changing conditions.', culture: 'You create a culture of discipline, clarity, and accountability. Teams are organized and execute reliably. The risk is inflexibility and resistance to necessary change.', reliance: 'People rely on you to turn strategy into workable plans and to maintain delivery discipline.', overuse: 'Executional authority becomes a liability when adherence to process overrides responsiveness to changing conditions.' },
+  CF:  { style: 'You lead through standards and accountability. Teams know things will be done properly when you are involved. Your challenge is releasing control and trusting others to maintain quality.', culture: 'You create a culture of precision, quality, and professional standards. Teams take pride in their work. The risk is perfectionism that slows momentum or creates anxiety.', reliance: 'People rely on you to catch what others miss, uphold standards, and ensure commitments are fully honoured.', overuse: 'Quality leadership becomes a liability when perfection becomes the enemy of delivery, or when high standards are applied to low-stakes work.' },
+  SP:  { style: 'You lead through mastery and professional credibility. Followership is earned through depth of knowledge. Your challenge is engaging the broader organizational agenda beyond your domain.', culture: 'You create a culture of professional excellence and high standards within your domain. Teams benefit from your expertise. The risk is insularity or difficulty engaging non-specialists.', reliance: 'People rely on you for specialist knowledge at critical decision points and for professional credibility.', overuse: 'Expert authority becomes a liability when it narrows your contribution or when depth prevents engagement with the wider strategic picture.' }
+};
+
+/* ============================================================
+   STATE & STORAGE
+   ============================================================ */
+const STORAGE_KEY = 'belbin_v2_session';
+let currentQ = 0;
+let answers   = new Array(QUESTIONS.length).fill(null);
+let scores    = {};
+let sortedRoles = [];
+
+function saveSession() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ currentQ, answers }));
+  } catch(e) { /* ignore */ }
+}
+
+function loadSession() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch(e) { return null; }
+}
+
+function clearSession() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) { /* ignore */ }
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init() {
+  buildWelcomeGrid();
+  const saved = loadSession();
+  if (saved && saved.answers && saved.answers.some(a => a !== null)) {
+    document.getElementById('resumeBanner').classList.add('visible');
+  }
+}
+
+function buildWelcomeGrid() {
+  const grid = document.getElementById('welcomeRolesGrid');
+  if (!grid) return;
+  grid.innerHTML = ROLES.map(r => {
+    const clusterLabel = r.cluster.charAt(0).toUpperCase() + r.cluster.slice(1);
+    return '<div class="role-tile">' +
+      '<div class="rt-icon">' + r.icon + '</div>' +
+      '<span class="rt-name">' + r.name + '</span>' +
+      '<span class="rt-cluster">' + clusterLabel + '</span>' +
+    '</div>';
+  }).join('');
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function startAssessment() {
+  currentQ = 0;
+  answers  = new Array(QUESTIONS.length).fill(null);
+  clearSession();
+  showScreen('assessment');
+  renderQuestion(0);
+}
+
+function resumeAssessment() {
+  const saved = loadSession();
+  if (!saved) { startAssessment(); return; }
+  currentQ = saved.currentQ || 0;
+  answers  = saved.answers || new Array(QUESTIONS.length).fill(null);
+  showScreen('assessment');
+  renderQuestion(currentQ);
+}
+
+function restartAssessment() {
+  clearSession();
+  answers = new Array(QUESTIONS.length).fill(null);
+  currentQ = 0;
+  showScreen('welcome');
+}
+
+/* ============================================================
+   QUESTION RENDERING
+   ============================================================ */
+function renderQuestion(idx) {
+  const q = QUESTIONS[idx];
+  const container = document.getElementById('qContainer');
+  container.classList.remove('visible');
+
+  setTimeout(function() {
+    // Header
+    document.getElementById('qNumBadge').textContent =
+      'Question ' + String(idx + 1).padStart(2,'0') + ' of ' + QUESTIONS.length;
+    document.getElementById('qText').textContent = q.text;
+
+    // Progress
+    const pct = Math.round(((idx + 1) / QUESTIONS.length) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressFrac').textContent = (idx + 1) + ' of ' + QUESTIONS.length;
+    document.getElementById('progressPct').textContent = pct + '%';
+
+    // Likert options
+    const row = document.getElementById('likertRow');
+    row.innerHTML = '';
+    for (let i = 1; i <= 5; i++) {
+      const lbl = document.createElement('label');
+      lbl.className = 'likert-choice';
+      const checked = (answers[idx] === i) ? 'checked' : '';
+      lbl.innerHTML =
+        '<input type="radio" name="q' + idx + '" value="' + i + '" ' + checked + '>' +
+        '<div class="lc-btn">' +
+          '<span class="lc-num">' + i + '</span>' +
+          '<span class="lc-pip"></span>' +
+        '</div>';
+      // Wire up change handler to enable Next button when answer selected
+      lbl.querySelector('input').addEventListener('change', function() {
+        document.getElementById('btnNext').classList.remove('unanswered');
+      });
+      row.appendChild(lbl);
+    }
+
+    // Buttons
+    document.getElementById('btnPrev').disabled = (idx === 0);
+    // Dim Next button if this question has no answer yet
+    const btnNextEl = document.getElementById('btnNext');
+    if (answers[idx] === null) {
+      btnNextEl.classList.add('unanswered');
+    } else {
+      btnNextEl.classList.remove('unanswered');
+    }
+    const isLast = (idx === QUESTIONS.length - 1);
+    const btnNext = document.getElementById('btnNext');
+    if (isLast) {
+      btnNext.innerHTML = 'View Results ' +
+        '<svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M3 6.5h7M7.5 4l2.5 2.5L7.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    } else {
+      btnNext.innerHTML = 'Next ' +
+        '<svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M3 6.5h7M7.5 4l2.5 2.5L7.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    }
+
+    // Hint
+    const hintPhases = [
+      'Select the option that best reflects how you naturally behave at work.',
+      'Think about your typical reactions, not how you aspire to behave.',
+      'Consider your behavior across most professional situations, not just recent events.',
+      'Trust your first instinct. It is usually the most revealing.',
+      'You are almost there. You are building a rich picture of your natural profile.'
+    ];
+    const hintIdx = Math.min(Math.floor((idx / QUESTIONS.length) * hintPhases.length), hintPhases.length - 1);
+    const hint = document.getElementById('qHint');
+    hint.textContent = hintPhases[hintIdx];
+    hint.style.color = '';
+
+    container.classList.add('visible');
+    saveSession();
+  }, 160);
+}
+
+/* ============================================================
+   NAVIGATION HANDLERS
+   ============================================================ */
+function nextQuestion() {
+  const selected = document.querySelector('input[name="q' + currentQ + '"]:checked');
+  if (!selected) {
+    const hint = document.getElementById('qHint');
+    hint.textContent = 'Please select a response before continuing.';
+    hint.style.color = '#b8963e';
+    const row = document.getElementById('likertRow');
+    row.style.outline = '2px solid rgba(184,150,62,0.55)';
+    row.style.borderRadius = '6px';
+    setTimeout(function() { row.style.outline = 'none'; hint.style.color = ''; }, 1400);
+    return;
+  }
+  answers[currentQ] = parseInt(selected.value, 10);
+  saveSession();
+
+  if (currentQ < QUESTIONS.length - 1) {
+    currentQ++;
+    renderQuestion(currentQ);
+  } else {
+    calculateResults();
+    buildResults();
+    showScreen('results');
+    clearSession();
+  }
+}
+
+function prevQuestion() {
+  const selected = document.querySelector('input[name="q' + currentQ + '"]:checked');
+  if (selected) answers[currentQ] = parseInt(selected.value, 10);
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion(currentQ);
+  }
+}
+
+/* ============================================================
+   SCORING
+   ============================================================ */
+function calculateResults() {
+  scores = {};
+  ROLES.forEach(function(r) { scores[r.key] = 0; });
+
+  QUESTIONS.forEach(function(q, i) {
+    if (answers[i] === null) return;
+    var val = answers[i];
+    // No reverse-coded items in this version
+    scores[q.role] += val;
+  });
+
+  // Normalize: max per role = 4 questions * 5 = 20 -> percentage
+  ROLES.forEach(function(r) {
+    scores[r.key] = Math.round((scores[r.key] / 20) * 100);
+  });
+
+  sortedRoles = ROLES.slice().sort(function(a,b) { return scores[b.key] - scores[a.key]; });
+}
+
+function getClusterScores() {
+  var clusters = { thinking: [], social: [], action: [] };
+  ROLES.forEach(function(r) { clusters[r.cluster].push(scores[r.key]); });
+  var avg = function(arr) { return Math.round(arr.reduce(function(s,v){return s+v;},0) / arr.length); };
+  return {
+    thinking: avg(clusters.thinking),
+    social:   avg(clusters.social),
+    action:   avg(clusters.action)
+  };
+}
+
+function getExecInsight(clusterScores, sorted) {
+  var t = clusterScores.thinking, s = clusterScores.social, a = clusterScores.action;
+  var max = Math.max(t, s, a);
+  var gap13 = scores[sorted[0].key] - scores[sorted[2].key];
+
+  if (max === a && a - Math.min(t, s) >= 14)
+    return 'Your profile is strongly action-oriented. You are wired for delivery, momentum, and results. To fully unlock high performance, ensure you have strong thinking and social support around you.';
+  if (max === t && t - Math.min(s, a) >= 14)
+    return 'Your profile is strongly thinking-oriented. You bring strategic depth and analytical rigor. Balance this with action energy and relational intelligence to accelerate execution.';
+  if (max === s && s - Math.min(t, a) >= 14)
+    return 'Your profile is strongly socially oriented. You build teams, navigate relationships, and create cohesion with skill. Pair this with thinking rigor and delivery discipline for maximum impact.';
+  if (gap13 <= 12)
+    return 'Your profile shows a broadly distributed set of preferences. This versatility gives you range, but may mean your leadership signature is less immediately distinctive. Knowing your top roles helps you lead from your strongest ground.';
+  return 'Your profile suggests a balanced combination of ' + sorted[0].cluster + ' and ' + sorted[1].cluster + ' orientations, creating a well-rounded leadership contribution with natural depth in ' + sorted[0].name + ' behaviors.';
+}
+
+/* ============================================================
+   BUILD RESULTS
+   ============================================================ */
+function buildResults() {
+  var top3   = sortedRoles.slice(0, 3);
+  var bottom2= sortedRoles.slice(7, 9);
+  var clust  = getClusterScores();
+
+  buildTop3(top3);
+  buildExecInsight(clust, sortedRoles);
+  buildClusters(clust);
+  buildChart();
+  buildSynthesis(top3, clust);
+  buildInterpretation(top3, bottom2);
+  buildPressure(top3[0]);
+  buildLeadership(top3);
+  buildBlindspots(bottom2);
+  buildRolesAccordion();
+  buildDevelopment(top3, bottom2);
+
+  setTimeout(function() {
+    document.querySelectorAll('.chart-bar').forEach(function(b) {
+      b.classList.add('animate');
+    });
+  }, 300);
+}
+
+function buildTop3(top3) {
+  var rankLabels = ['Primary Role', 'Secondary Role', 'Tertiary Role'];
+  document.getElementById('top3Row').innerHTML = top3.map(function(r, i) {
+    return '<div class="t3-badge">' +
+      '<span class="t3-rank">' + rankLabels[i] + '</span>' +
+      '<span class="t3-icon">' + r.icon + '</span>' +
+      '<span class="t3-name">' + r.name + '</span>' +
+      '<span class="t3-score">' + scores[r.key] + '%</span>' +
+    '</div>';
+  }).join('');
+}
+
+function buildExecInsight(clust, sorted) {
+  document.getElementById('execInsightText').textContent = getExecInsight(clust, sorted);
+}
+
+function buildClusters(clust) {
+  document.getElementById('clusterRow').innerHTML =
+    '<div class="cluster-card thinking">' +
+      '<div class="cluster-label">Thinking Roles</div>' +
+      '<div class="cluster-score">' + clust.thinking + '%</div>' +
+      '<div class="cluster-desc">Plant &middot; Monitor Evaluator &middot; Specialist</div>' +
+    '</div>' +
+    '<div class="cluster-card social">' +
+      '<div class="cluster-label">Social Roles</div>' +
+      '<div class="cluster-score">' + clust.social + '%</div>' +
+      '<div class="cluster-desc">Resource Investigator &middot; Coordinator &middot; Teamworker</div>' +
+    '</div>' +
+    '<div class="cluster-card action">' +
+      '<div class="cluster-label">Action Roles</div>' +
+      '<div class="cluster-score">' + clust.action + '%</div>' +
+      '<div class="cluster-desc">Shaper &middot; Implementer &middot; Completer Finisher</div>' +
+    '</div>';
+}
+
+function buildChart() {
+  var top3Keys = sortedRoles.slice(0,3).map(function(r){ return r.key; });
+  document.getElementById('chartCard').innerHTML = sortedRoles.map(function(r, i) {
+    var isTop = top3Keys.indexOf(r.key) !== -1;
+    return '<div class="chart-row">' +
+      '<div class="chart-lbl">' + r.icon + ' ' + r.name + '</div>' +
+      '<div class="chart-track">' +
+        '<div class="chart-bar ' + (isTop ? 'top3' : '') + '" style="width:' + scores[r.key] + '%;background:' + r.color + ';" data-pct="' + scores[r.key] + '">' +
+          '<span class="chart-bar-pct">' + scores[r.key] + '%</span>' +
+        '</div>' +
+      '</div>' +
+      (i < 3 ? '<div class="chart-rank-badge">' + (i+1) + '</div>' : '<div class="chart-rank-spacer"></div>') +
+    '</div>';
+  }).join('');
+}
+
+function buildSynthesis(top3, clust) {
+  var d1 = top3[0], d2 = top3[1], d3 = top3[2];
+  var gap12 = scores[d1.key] - scores[d2.key];
+  var clusters = [d1.cluster, d2.cluster, d3.cluster];
+
+  // Derive archetype title
+  var title = '';
+  var text  = '';
+
+  var allAction   = clusters.every(function(c){ return c === 'action'; });
+  var allThinking = clusters.every(function(c){ return c === 'thinking'; });
+  var allSocial   = clusters.every(function(c){ return c === 'social'; });
+  var mixedAll    = new Set(clusters).size === 3;
+
+  if (d1.key === 'PL' && d2.key === 'ME')     { title = 'The Strategic Thinker'; }
+  else if (d1.key === 'SH' && d2.key === 'IMP') { title = 'The Driven Executor'; }
+  else if (d1.key === 'CO' && d2.key === 'TW')  { title = 'The Inclusive Orchestrator'; }
+  else if (d1.key === 'PL' && d2.key === 'RI')  { title = 'The Creative Entrepreneur'; }
+  else if (d1.key === 'ME' && d2.key === 'SP')  { title = 'The Rigorous Expert'; }
+  else if (d1.key === 'CF' && d2.key === 'IMP') { title = 'The Precision Deliverer'; }
+  else if (d1.key === 'RI' && d2.key === 'CO')  { title = 'The Network Builder'; }
+  else if (d1.key === 'SH' && d2.key === 'CO')  { title = 'The Dynamic Leader'; }
+  else if (d1.key === 'TW' && d2.key === 'CO')  { title = 'The Empowering Ally'; }
+  else if (allAction)   { title = 'The Action-Focused Achiever'; }
+  else if (allThinking) { title = 'The Deep Analyst'; }
+  else if (allSocial)   { title = 'The Relational Catalyst'; }
+  else if (mixedAll)    { title = 'The Versatile Leader'; }
+  else if (clusters.filter(function(c){return c==='thinking';}).length >= 2) { title = 'The Thoughtful Strategist'; }
+  else if (clusters.filter(function(c){return c==='action';}).length >= 2)   { title = 'The Results Architect'; }
+  else { title = 'The Adaptive Contributor'; }
+
+  // Synthesize text dynamically
+  text = 'Your profile is led by ' + d1.name + ', supported by ' + d2.name + ' and ' + d3.name + '. ';
+
+  if (gap12 >= 15) {
+    text += 'The significant gap between your first and second role suggests a highly concentrated preference: you are primarily a ' + d1.name + ', with your other roles playing a clearly supporting part. ';
+  } else if (gap12 <= 5) {
+    text += 'The close proximity of your first two scores suggests you move fluidly between ' + d1.name + ' and ' + d2.name + ' behaviors, with no single mode dominating. ';
+  } else {
+    text += 'You bring a clear ' + d1.name + ' primary orientation, with meaningful depth in ' + d2.name + ' and ' + d3.name + ' as secondary and tertiary contributions. ';
+  }
+
+  if (mixedAll) {
+    text += 'Your profile spans all three Belbin clusters - thinking, social, and action - suggesting significant behavioural range and adaptability. In high-performance contexts, this breadth is a genuine asset; the risk is that your contribution is less immediately legible to others until they have worked with you closely. ';
+  } else {
+    var dominantCluster = clust.thinking >= clust.social && clust.thinking >= clust.action ? 'thinking'
+                        : clust.social >= clust.action ? 'social' : 'action';
+    text += 'Your profile sits predominantly within the ' + dominantCluster + ' cluster, which shapes not just what you contribute, but how you are perceived by colleagues and how you experience team dynamics. ';
+  }
+
+  text += 'In leadership contexts, this combination tends to produce someone who ' +
+    (d1.key === 'SH' || d1.key === 'IMP' ? 'is valued for delivery and accountability, and who creates momentum by example' :
+     d1.key === 'PL' || d1.key === 'ME'  ? 'is respected for intellectual depth, strategic thinking, and the ability to see what others miss' :
+     d1.key === 'CO' || d1.key === 'TW'  ? 'earns trust by empowering others and maintaining team cohesion under pressure' :
+     d1.key === 'RI'                      ? 'generates energy, opportunity, and external connection in every environment they enter' :
+     d1.key === 'CF'                      ? 'is known for precision, reliability, and the highest professional standards' :
+     'brings rare depth and expertise at critical decision points') + '.';
+
+  document.getElementById('synthesisBlock').innerHTML =
+    '<div class="syn-label">Your Profile Archetype</div>' +
+    '<div class="syn-title">' + title + '</div>' +
+    '<p class="syn-text">' + text + '</p>';
+}
+
+function buildInterpretation(top3, bottom2) {
+  var r1 = ROLE_INFO[top3[0].key];
+  var r2 = ROLE_INFO[top3[1].key];
+  var r3 = ROLE_INFO[top3[2].key];
+  var names = top3.map(function(r){ return r.name; });
+
+  var strengths = [];
+  r1.strengths.split(', ').forEach(function(s){ strengths.push(s); });
+  r2.strengths.split(', ').slice(0,2).forEach(function(s){ strengths.push(s); });
+
+  var thinkDecide =
+    (top3[0].key === 'ME' || top3[0].key === 'SP') ? 'You gather substantial evidence before committing. You resist premature closure and tend toward depth over speed in analysis.' :
+    (top3[0].key === 'PL')  ? 'You think in patterns and possibilities rather than steps and procedures. You are comfortable with ambiguity and often generate the reframe that others need.' :
+    (top3[0].key === 'SH' || top3[0].key === 'CF') ? 'You move toward clarity and action with determination. Your decision style is direct and you trust your judgment to act before others might feel ready.' :
+    (top3[0].key === 'CO' || top3[0].key === 'TW') ? 'You orient first toward people and context. Your decisions are shaped by who is in the room, what each person needs, and how to achieve the best collective outcome.' :
+    (top3[0].key === 'IMP') ? 'You think in structures and sequences. Your decisions are grounded in what is practical, proven, and executable.' :
+    'You think with an outward focus, constantly scanning for external patterns, contacts, and opportunities that others may not yet see.';
+
+  var contrib = r1.contribution + ' At the same time, your ' + names[1] + ' tendency means you ' + r2.contribution.charAt(0).toLowerCase() + r2.contribution.slice(1);
+
+  var environment =
+    (top3[0].cluster === 'thinking') ? 'Intellectually stimulating environments with space for independent thought, rigorous debate, and a high standard of analysis.' :
+    (top3[0].cluster === 'social')   ? 'Collaborative, relationship-rich environments where your interpersonal contributions are visible and valued.' :
+    'Performance-oriented environments with clear goals, real accountability, and the freedom to move decisively.';
+
+  var complement = bottom2.map(function(r){ return r.name; }).join(' and ') + ' behaviors in those around you will meaningfully balance your profile. Actively recruit or partner with people who score high in these areas.';
+
+  document.getElementById('interpGrid').innerHTML =
+    '<div class="icard icard--gold">' +
+      '<span class="icard-tag">Natural Strengths</span>' +
+      '<ul>' + strengths.map(function(s){ return '<li>' + s + '</li>'; }).join('') + '</ul>' +
+    '</div>' +
+    '<div class="icard">' +
+      '<span class="icard-tag">How You Think and Decide</span>' +
+      '<p>' + thinkDecide + '</p>' +
+    '</div>' +
+    '<div class="icard">' +
+      '<span class="icard-tag">Your Contribution to a Team</span>' +
+      '<p>' + contrib + '</p>' +
+    '</div>' +
+    '<div class="icard icard--rose">' +
+      '<span class="icard-tag">Allowable Weaknesses</span>' +
+      '<ul>' +
+        '<li>' + r1.weakness + '</li>' +
+        '<li>' + r2.weakness + '</li>' +
+        '<li>' + r3.weakness + '</li>' +
+      '</ul>' +
+    '</div>' +
+    '<div class="icard icard--teal">' +
+      '<span class="icard-tag">What Helps You Perform Best</span>' +
+      '<p>' + environment + '</p>' +
+    '</div>' +
+    '<div class="icard">' +
+      '<span class="icard-tag">Complementary Profiles You Need</span>' +
+      '<p>' + complement + '</p>' +
+    '</div>';
+}
+
+function buildPressure(topRole) {
+  var p = PRESSURE_DATA[topRole.key];
+  document.getElementById('pressureCard').innerHTML =
+    '<div class="pressure-col">' +
+      '<h4>What Your Dominant Role Overdoes</h4>' +
+      '<p>' + p.over + '</p>' +
+    '</div>' +
+    '<div class="pressure-col">' +
+      '<h4>How It May Affect Others</h4>' +
+      '<p>' + p.impact + '</p>' +
+    '</div>' +
+    '<div class="pressure-col recovery">' +
+      '<h4>The Recovery Move</h4>' +
+      '<p>' + p.recovery + '</p>' +
+    '</div>' +
+    '<div class="pressure-col recovery">' +
+      '<h4>How to Regulate Your Contribution</h4>' +
+      '<p>' + p.regulate + '</p>' +
+    '</div>';
+}
+
+function buildLeadership(top3) {
+  var ld = LEADERSHIP[top3[0].key];
+  document.getElementById('leadershipGrid').innerHTML =
+    '<div class="lcard">' +
+      '<h4>Your Likely Leadership Style</h4>' +
+      '<p>' + ld.style + '</p>' +
+    '</div>' +
+    '<div class="lcard">' +
+      '<h4>Your Influence on Team Culture</h4>' +
+      '<p>' + ld.culture + '</p>' +
+    '</div>' +
+    '<div class="lcard">' +
+      '<h4>What People Rely on You For</h4>' +
+      '<p>' + ld.reliance + ' Your ' + top3[1].name + ' secondary role adds a complementary dimension, deepening your overall leadership presence.</p>' +
+    '</div>' +
+    '<div class="lcard">' +
+      '<h4>Where Your Style May Become Overused</h4>' +
+      '<p>' + ld.overuse + ' Develop the habit of periodically asking yourself: is this situation calling for my natural approach, or for something different?</p>' +
+    '</div>';
+}
+
+function buildBlindspots(bottom2) {
+  var b1 = ROLE_INFO[bottom2[0].key], b2 = ROLE_INFO[bottom2[1].key];
+  var n1 = bottom2[0].name, n2 = bottom2[1].name;
+
+  document.getElementById('blindspotBlock').innerHTML =
+    '<div class="blindspot-header">' +
+      '<span class="blindspot-header-icon">&#9888;</span>' +
+      '<span class="blindspot-header-text">Your two lowest-scoring roles: ' + n1 + ' &amp; ' + n2 + '</span>' +
+    '</div>' +
+    '<div class="blindspot-body">' +
+      '<div class="bs-section">' +
+        '<h5>What May Be Underused</h5>' +
+        '<p>Your profile suggests a natural lower preference for ' + n1 + ' and ' + n2 + ' behaviors. This does not mean you lack these capacities, but that they are less instinctive and may require conscious activation. ' + b1.contribution + ' and ' + b2.contribution.charAt(0).toLowerCase() + b2.contribution.slice(1) + ' These are the areas where your teams may feel a gap if not deliberately addressed.</p>' +
+      '</div>' +
+      '<div class="bs-section">' +
+        '<h5>Leadership Risks to Watch</h5>' +
+        '<p>Leaders with lower ' + n1 + ' preference may ' + getBlindspotRisk(bottom2[0].key) + ' Those with lower ' + n2 + ' preference may ' + getBlindspotRisk(bottom2[1].key) + ' Awareness of these tendencies is the first step to managing them.</p>' +
+      '</div>' +
+      '<div class="bs-section">' +
+        '<h5>How to Compensate Intentionally</h5>' +
+        '<p>Actively partner with people who score high in ' + n1 + ' and ' + n2 + '. Make their contribution visible and valued. Create structures that invite their input at the right moments. Consider building deliberate practices that strengthen these behaviors in yourself over time.</p>' +
+      '</div>' +
+      '<div class="bs-section">' +
+        '<h5>Partner Profiles to Seek</h5>' +
+        '<p>Look for strong ' + n1 + 's and ' + n2 + 's in your team and in your professional network. ' + b1.needs + ' For ' + n2 + ': ' + b2.needs + '</p>' +
+      '</div>' +
+    '</div>';
+}
+
+function getBlindspotRisk(key) {
+  var risks = {
+    PL:  'miss unconventional solutions and default to incremental thinking, limiting the team\'s creative ceiling.',
+    RI:  'underinvest in external networking and miss signals from outside the organization before they become urgent.',
+    CO:  'neglect inclusion and delegation, inadvertently becoming a bottleneck or creating disengagement.',
+    SH:  'lack the urgency and challenge needed to push teams through difficult obstacles or complacency.',
+    ME:  'make decisions with insufficient analysis, moving fast but accumulating avoidable strategic errors.',
+    TW:  'underestimate interpersonal dynamics, allowing unresolved tensions to erode team performance over time.',
+    IMP: 'struggle to translate strategy into reliable execution, leaving good ideas without operational follow-through.',
+    CF:  'leave commitments inadequately completed, allowing quality gaps that undermine team credibility.',
+    SP:  'lack the specialist depth needed at critical decision points, or misjudge technical complexity.'
+  };
+  return risks[key] || 'miss the distinctive contribution this role provides.';
+}
+
+function buildRolesAccordion() {
+  document.getElementById('rolesList').innerHTML = ROLES.map(function(r) {
+    var d = ROLE_INFO[r.key];
+    var clusterLabel = r.cluster.charAt(0).toUpperCase() + r.cluster.slice(1);
+    return '<div class="role-item" id="role-acc-' + r.key + '">' +
+      '<div class="role-item-hdr" onclick="toggleRole(\'' + r.key + '\')">' +
+        '<div class="ri-dot" style="background:' + r.color + '"></div>' +
+        '<div class="ri-name">' + r.icon + ' ' + r.name + '</div>' +
+        '<div class="ri-cluster-tag">' + clusterLabel + '</div>' +
+        '<div class="ri-score-tag" style="background:' + r.color + '18;color:' + r.color + '">' + scores[r.key] + '%</div>' +
+        '<div class="ri-arrow">&#9660;</div>' +
+      '</div>' +
+      '<div class="role-item-body">' +
+        '<div class="ri-essence">' + d.essence + '</div>' +
+        '<p class="ri-desc">' + d.description + '</p>' +
+        '<div class="ri-grid">' +
+          '<div class="ri-cell"><h6>Team Contribution</h6><p>' + d.contribution + '</p></div>' +
+          '<div class="ri-cell"><h6>Allowable Weakness</h6><p>' + d.weakness + '</p></div>' +
+          '<div class="ri-cell"><h6>High Performance Culture</h6><p>' + d.hpc + '</p></div>' +
+        '</div>' +
+        '<div class="ri-grid" style="margin-top:10px">' +
+          '<div class="ri-cell"><h6>Typical Strengths</h6><p>' + d.strengths + '</p></div>' +
+          '<div class="ri-cell"><h6>What It Needs From Others</h6><p>' + d.needs + '</p></div>' +
+          '<div class="ri-cell"><h6>Under Pressure</h6><p>' + d.pressure.split('.')[0] + '.</p></div>' +
+        '</div>' +
+        '<div class="ri-meeting-quote">In a meeting: ' + d.meeting + '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function toggleRole(key) {
+  var item = document.getElementById('role-acc-' + key);
+  if (item) item.classList.toggle('open');
+}
+
+function buildDevelopment(top3, bottom2) {
+  var dom = top3[0];
+  var domInfo = ROLE_INFO[dom.key];
+
+  // Role-specific amplification actions
+  var ampActions = {
+    PL:  ['Commit to translating at least one idea per project into a concrete action plan before presenting it to the team.',
+          'Build a regular creative thinking practice: set aside unstructured time to explore problems without agenda or outcome pressure.',
+          'Seek feedback on how well you communicate your ideas to people who think differently from you.'],
+    RI:  ['Build a structured external scanning habit: one new external contact or industry conversation per week.',
+          'For every new opportunity you identify, write down the two most important deliverables required before it can be properly pursued.',
+          'Partner with an Implementer on your current top priority and agree on a shared accountability rhythm.'],
+    CO:  ['Practice taking a clear position first in meetings before opening to the group, even on complex issues.',
+          'Map the Belbin profiles of your team explicitly and identify who is currently underutilized.',
+          'Build a habit of decision retrospectives: review one recent decision to assess whether your coordination process added or slowed value.'],
+    SH:  ['After each high-pressure interaction, ask one person: how did that land? Use the feedback without defending.',
+          'Practice explicitly naming what you value in others\' contributions before challenging their thinking.',
+          'Identify one recurring situation where your drive creates resistance and experiment with a different approach.'],
+    ME:  ['Set a maximum evaluation horizon for important decisions and practice making a recommendation within it.',
+          'Distinguish between risks worth analysing and risks worth managing in execution. Document this explicitly in your next major project.',
+          'Build the habit of following every critique with a constructive alternative or recommendation.'],
+    TW:  ['Identify one situation per month where you raised something uncomfortable for the benefit of the team. If you cannot, that is your development signal.',
+          'Practice the distinction between caring for others and accommodating them. Develop language for disagreeing with care.',
+          'Build a feedback relationship with a trusted colleague who will tell you when you are over-accommodating.'],
+    IMP: ['For each major project, identify two scenarios that could require you to deviate from the plan, and pre-commit to how you would respond.',
+          'Build a regular practice of asking: what would need to change for a different approach to be better here?',
+          'Partner deliberately with innovative thinkers and make their input structurally part of your planning process.'],
+    CF:  ['Create a tiered quality framework for your work: identify what is critical-to-quality and what is sufficient.',
+          'Practice signing off on work that meets the standard rather than exceeds it, and track the outcomes. Notice what actually goes wrong.',
+          'Build a delegation habit by identifying one recurring quality-review task you can fully hand over to a trusted colleague.'],
+    SP:  ['Develop a habit of making one integrative contribution per key meeting: connecting your expertise explicitly to the team\'s broader objective.',
+          'Build relationships outside your domain by identifying two people in adjacent functions you can learn from and contribute to.',
+          'Practice translating your expertise into language accessible to non-specialists. Your ideas have more influence when they travel.']
+  };
+
+  // Role-specific blind spot actions
+  var bsActions = {};
+  bottom2.forEach(function(r) {
+    var a = {
+      PL:  'Schedule at least one unstructured thinking session per month to explore problems without a predetermined answer.',
+      RI:  'Build a deliberate external scanning practice. Identify three external contacts you will meet or follow in the next quarter.',
+      CO:  'Before your next team meeting, write down each person\'s key contribution. Practice delegating with explicit appreciation of why that person is right for the task.',
+      SH:  'Practice stating your position on a contested issue directly and early, without softening. Notice the team\'s response.',
+      ME:  'Add a structured pre-mortem to your next major decision: what could go wrong, and what does that mean for the choice?',
+      TW:  'Make one explicit effort to address a team tension directly per month. Document what you said and what happened.',
+      IMP: 'After your next planning session, write an execution checklist and share accountability for each item with a named owner.',
+      CF:  'In your next project, identify the three things that must be perfect. Explicitly release everything else to the team.',
+      SP:  'Identify a domain adjacent to your own where deeper knowledge would strengthen your contribution. Schedule time to build it.'
+    };
+    bsActions[r.key] = a[r.key] || 'Build deliberate practices that activate this capacity in your working style.';
+  });
+
+  document.getElementById('devGrid').innerHTML =
+    '<div class="dcard">' +
+      '<span class="dcard-tag">3 Actions to Amplify Your Strengths</span>' +
+      '<div class="dev-items">' +
+        ampActions[dom.key].map(function(a){ return '<div class="dev-item"><span class="dev-item-arrow">&#8594;</span>' + a + '</div>'; }).join('') +
+      '</div>' +
+    '</div>' +
+    '<div class="dcard">' +
+      '<span class="dcard-tag">3 Actions to Address Blind Spots</span>' +
+      '<div class="dev-items">' +
+        '<div class="dev-item"><span class="dev-item-arrow">&#8594;</span>' + bsActions[bottom2[0].key] + '</div>' +
+        '<div class="dev-item"><span class="dev-item-arrow">&#8594;</span>' + bsActions[bottom2[1].key] + '</div>' +
+        '<div class="dev-item"><span class="dev-item-arrow">&#8594;</span>Before each significant team interaction, pause and ask: is this situation calling for my natural approach, or for a different kind of contribution?</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="dcard">' +
+      '<span class="dcard-tag">Working with Different Profiles</span>' +
+      '<div class="dev-items">' +
+        '<div class="dev-item"><span class="dev-item-arrow">&#8594;</span>With Shapers: appreciate their urgency as performance energy, not personal aggression. Redirect rather than resist.</div>' +
+        '<div class="dev-item"><span class="dev-item-arrow">&#8594;</span>With Plants: create time and space for their ideas before evaluating them. The value often emerges in the second conversation.</div>' +
+        '<div class="dev-item"><span class="dev-item-arrow">&#8594;</span>With Completer Finishers: respect their quality radar. Their apparent perfectionism often prevents errors others pay for later.</div>' +
+        '<div class="dev-item"><span class="dev-item-arrow">&#8594;</span>With Monitor Evaluators: do not mistake deliberation for obstruction. Their critical eye is a team asset when given the right moment to operate.</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="dcard">' +
+      '<span class="dcard-tag">Building More Balanced Teams</span>' +
+      '<div class="dev-items">' +
+        '<div class="dev-item"><span class="dev-item-arrow">&#8594;</span>When forming a team, explicitly map Belbin profiles and identify which clusters are over- or under-represented.</div>' +
+        '<div class="dev-item"><span class="dev-item-arrow">&#8594;</span>Treat role gaps as strategic risks. A team without a strong Monitor Evaluator or Completer Finisher carries structural vulnerability.</div>' +
+        '<div class="dev-item"><span class="dev-item-arrow">&#8594;</span>Use this framework in team retrospectives to examine not just what happened, but which roles were over- or underexpressed.</div>' +
+        '<div class="dev-item"><span class="dev-item-arrow">&#8594;</span>Create explicit space in meetings for roles that are underrepresented. A lone Plant or Monitor Evaluator needs active invitation to contribute.</div>' +
+      '</div>' +
+    '</div>';
+}
+
+/* ============================================================
+   START
+   ============================================================ */
+init();
+</script>
+</body>
+</html>
